@@ -354,6 +354,62 @@
     .edu-top{ flex-direction:column; gap:2px; }
   }
 
+  /* ===== Spotlight (OCP + Google) ===== */
+.spot-grid{
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,340px),1fr));
+  gap:26px; max-width:1100px; margin:0 auto;
+}
+.spot-card{
+  position:relative; overflow:hidden;
+  background:var(--card); border:1px solid var(--card-border);
+  border-radius:22px; padding:32px 28px 28px; backdrop-filter:blur(6px);
+  transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.spot-card:hover{ transform:translateY(-6px); }
+.spot-card::before{ content:""; position:absolute; top:0; left:0; right:0; height:5px; }
+.spot-card.oracle::before{ background:linear-gradient(90deg,#f80000,#ff7a3d); }
+.spot-card.oracle:hover{ border-color:rgba(248,0,0,.55); box-shadow:0 12px 36px rgba(248,0,0,.2); }
+.spot-card.google::before{ background:linear-gradient(90deg,#4285f4 0 25%,#ea4335 25% 50%,#fbbc05 50% 75%,#34a853 75% 100%); }
+.spot-card.google:hover{ border-color:rgba(66,133,244,.55); box-shadow:0 12px 36px rgba(66,133,244,.2); }
+
+.spot-tag{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:5px 14px; border-radius:30px; font-size:.8rem; font-weight:700; margin-bottom:18px;
+}
+.oracle .spot-tag{ background:rgba(248,0,0,.12); color:#ff6b5e; border:1px solid rgba(248,0,0,.4); }
+.google .spot-tag{ background:rgba(66,133,244,.12); color:#8ab4f8; border:1px solid rgba(66,133,244,.4); }
+
+.spot-card h3{ font-size:1.3rem; line-height:1.3; margin-bottom:10px; }
+.spot-card p{ color:var(--text-muted); font-size:.95rem; }
+
+.spot-top{ display:flex; align-items:center; gap:22px; flex-wrap:wrap; margin-bottom:18px; }
+.score-ring{ position:relative; width:128px; height:128px; flex:0 0 auto; }
+.score-ring svg{ width:100%; height:100%; transform:rotate(-90deg); }
+.score-ring .track{ fill:none; stroke:rgba(255,255,255,.1); stroke-width:9; }
+.score-ring .bar{
+  fill:none; stroke:url(#ocpGrad); stroke-width:9; stroke-linecap:round;
+  stroke-dasharray:326.7; stroke-dashoffset:326.7;
+  transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1) .3s;
+}
+.spot-card.in-view .score-ring .bar{ stroke-dashoffset:13.1; } /* 96% */
+.score-ring .num{
+  position:absolute; inset:0; display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  font-family:'Poppins',sans-serif; font-weight:800; font-size:1.9rem; color:#fff; line-height:1;
+}
+.score-ring .num small{ font-size:.7rem; font-weight:500; color:var(--text-muted); margin-top:4px; }
+
+.spot-chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+.spot-chips span{
+  padding:6px 14px; border-radius:30px; font-size:.82rem;
+  background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14); color:var(--text);
+}
+.google-mark{ font-family:'Poppins',sans-serif; font-weight:700; font-size:1.05rem; margin-bottom:14px; }
+.google-mark b:nth-child(1){color:#4285f4} .google-mark b:nth-child(2){color:#ea4335}
+.google-mark b:nth-child(3){color:#fbbc05} .google-mark b:nth-child(4){color:#4285f4}
+.google-mark b:nth-child(5){color:#34a853} .google-mark b:nth-child(6){color:#ea4335}
+@media (prefers-reduced-motion: reduce){ .score-ring .bar{ transition:none; } }
+
   /* ===== Highlights ===== */
   .highlight-grid{
     display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
@@ -476,6 +532,7 @@
       <ul>
         <li><a href="#home">🏠 Home</a></li>
         <li><a href="#about">🌸 About</a></li>
+        <li><a href="#spotlight">⭐ Spotlight</a></li>
         <li><a href="#education">🎓 Education</a></li>
         <li><a href="#skills">💡 Skills</a></li>
         <li><a href="#projects">🚀 Projects</a></li>
@@ -613,6 +670,50 @@
 
     <hr>
 
+    <section id="spotlight">
+  <h2 class="heading">Spotlight <span>★</span></h2>
+  <div class="spot-grid">
+
+    <div class="spot-card oracle reveal">
+      <span class="spot-tag"><i class="fab fa-java"></i> Oracle Certified</span>
+      <div class="spot-top">
+        <div class="score-ring" role="img" aria-label="Scored 96 out of 100">
+          <svg viewBox="0 0 120 120">
+            <defs>
+              <linearGradient id="ocpGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f80000"/><stop offset="100%" stop-color="#ffb347"/>
+              </linearGradient>
+            </defs>
+            <circle class="track" cx="60" cy="60" r="52"/>
+            <circle class="bar" cx="60" cy="60" r="52"/>
+          </svg>
+          <div class="num">96%<small>out of 100</small></div>
+        </div>
+        <div>
+          <h3>Oracle Certified Professional, Java SE 21 Developer</h3>
+        </div>
+      </div>
+      <p>Cleared the international OCP exam with a distinction-level score and earned the official Java SE 21 Developer badge from Oracle.</p>
+      <div class="spot-chips">
+        <span>🏅 Official Oracle Badge</span><span>☕ Java SE 21</span><span>🌍 International Exam</span>
+      </div>
+    </div>
+
+    <div class="spot-card google reveal">
+      <span class="spot-tag"><i class="fab fa-google"></i> Google Program</span>
+      <div class="google-mark"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></div>
+      <h3>Google Student Ambassador</h3>
+      <p>Selected by Google as a Student Ambassador, and received an official welcome kit and goodies straight from Google.</p>
+      <div class="spot-chips">
+        <span>🎓 Selected by Google</span><span>🎁 Welcome Kit</span><span>✨ Goodies from Google</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr>
+
     <section id="education">
       <h2 class="heading">Education <span>♡</span></h2>
       <div class="edu-timeline">
@@ -694,6 +795,11 @@
       <h2 class="heading">Projects <span>♡</span></h2>
       <div class="project-grid">
         <div class="project-card reveal">
+          <h3>Grocery Delivery Platform <span class="status-tag progress">🚧 In progress</span></h3>
+          <p>A full-stack grocery delivery web app — browsing, cart, and order flow between customers and store admin.</p>
+          <div class="project-tags"><span>Full-Stack</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>DBMS</span></div>
+        </div>
+        <div class="project-card reveal">
           <h3>Cousify <span class="status-tag done">✅ Done</span></h3>
           <p>An online course platform built using HTML, CSS, and JS.</p>
           <div class="project-tags"><span>HTML</span><span>CSS</span><span>JS</span></div>
@@ -747,6 +853,7 @@
         <div class="highlight-card reveal">
           <h3>📜 Certificates</h3>
           <ul>
+            <li>Oracle Certified Professional, Java SE 21 Developer certificate</li>
             <li>Tata Forage Cybersecurity Analyst Simulation</li>
             <li>International Hackathon 360° 3.0</li>
             <li>Green Skills &amp; AI Program</li>
@@ -758,6 +865,7 @@
         <div class="highlight-card reveal">
           <h3>🏆 Achievements</h3>
           <ul>
+            <li>Professional Oracle Java Developer badge</li>
             <li>Final Round Participant — International Hackathon 360° 3.0</li>
             <li>University Level Sports Winner Team Member</li>
             <li>Active Student Council Member</li>
@@ -766,6 +874,7 @@
         <div class="highlight-card reveal">
           <h3>👑 Leadership</h3>
           <ul>
+            <li>Google Student Ambassador 2026</li>
             <li>Stage Committee Member</li>
             <li>Decoration Team Member</li>
             <li>Event Management Volunteer</li>
